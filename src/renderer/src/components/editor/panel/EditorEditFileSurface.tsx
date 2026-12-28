@@ -50,6 +50,7 @@ type MarkdownDocumentsController = ReturnType<typeof useMarkdownDocuments>
 
 export function EditorEditFileSurface({
   activeFile,
+  isVisible,
   viewStateScopeId,
   editorViewStateKey,
   diffViewStateKey,
@@ -84,6 +85,7 @@ export function EditorEditFileSurface({
   reloadContent
 }: {
   activeFile: OpenFile
+  isVisible: boolean
   viewStateScopeId: string
   editorViewStateKey: string
   diffViewStateKey: string
@@ -159,6 +161,7 @@ export function EditorEditFileSurface({
         editor={customEditor}
         file={activeFile}
         fileContent={fileContent}
+        isVisible={isVisible}
         onSave={handleSave}
         reloadContent={reloadContent}
         viewStateKey={`${editorViewStateKey}:plugin-editor:${customEditor.key}`}
@@ -316,6 +319,7 @@ export function EditorEditFileSurface({
       viewStateOwner={viewStateOwner}
       content={currentContent}
       readOnly={activeFile.readOnly === true}
+      isVisible={isVisible}
       onContentChange={handleContentChange}
       onSave={handleSave}
       onDirtyHint={handleDirtyStateHint}

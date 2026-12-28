@@ -16,6 +16,7 @@ const props: ComponentProps<typeof EditorEditFileSurface> = {
     mode: 'edit',
     isDirty: true
   },
+  isVisible: true,
   viewStateScopeId: 'tab',
   editorViewStateKey: 'tab',
   diffViewStateKey: 'tab',

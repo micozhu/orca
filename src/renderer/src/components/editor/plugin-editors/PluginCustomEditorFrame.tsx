@@ -49,6 +49,7 @@ type PluginCustomEditorFrameProps = {
   viewStateOwner: EditorTabViewStateOwner
   content: string
   readOnly: boolean
+  isVisible: boolean
   onContentChange: (content: string) => void
   onSave: (content: string) => Promise<boolean>
   /** Marks the tab dirty while the frame holds edits the buffer lacks. */
@@ -74,6 +75,7 @@ export default function PluginCustomEditorFrame({
   viewStateOwner,
   content,
   readOnly,
+  isVisible,
   onContentChange,
   onSave,
   onDirtyHint,
@@ -215,6 +217,7 @@ export default function PluginCustomEditorFrame({
     frameKey,
     sessionToken: entry.status === 'ready' ? entry.sessionToken : null,
     editor: host.channel,
+    visible: isVisible,
     onUnresponsive: markUnresponsive,
     onGuestGone: () => {
       // A dead guest cannot answer the reload's flush.

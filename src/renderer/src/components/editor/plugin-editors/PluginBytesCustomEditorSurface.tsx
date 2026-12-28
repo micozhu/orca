@@ -63,6 +63,7 @@ export default function PluginBytesCustomEditorSurface({
   editor,
   file,
   fileContent,
+  isVisible,
   onSave,
   reloadContent,
   viewStateKey,
@@ -71,6 +72,7 @@ export default function PluginBytesCustomEditorSurface({
   editor: ActivePluginCustomEditor
   file: OpenFile
   fileContent: FileContent
+  isVisible: boolean
   onSave: (content: string) => Promise<boolean>
   reloadContent: (file: OpenFile) => void
   viewStateKey: string
@@ -193,6 +195,7 @@ export default function PluginBytesCustomEditorSurface({
           viewStateOwner={viewStateOwner}
           content=""
           readOnly={file.readOnly === true}
+          isVisible={isVisible}
           onContentChange={noopContentChange}
           onSave={onSave}
           binaryDocument={bytesDocument}

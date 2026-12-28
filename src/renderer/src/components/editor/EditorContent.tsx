@@ -283,6 +283,7 @@ export function EditorContent({
     return (
       <EditorEditFileSurface
         activeFile={activeFile}
+        isVisible={isVisible}
         viewStateScopeId={viewStateScopeId}
         editorViewStateKey={editorViewStateKey}
         diffViewStateKey={diffViewStateKey}
